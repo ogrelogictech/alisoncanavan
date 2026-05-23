@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alison Canavan | Corporate Wellbeing &amp; Keynote Speaker Mockup</title>
+  <style>
+    :root {
+      --ink: #19211f;
+      --muted: #64706c;
+      --paper: #fbfaf6;
+      --soft: #f1eee5;
+      --line: #ded8cb;
+      --moss: #4e665d;
+      --moss-deep: #263d36;
+      --sage: #cbd7c7;
+      --clay: #b66d4f;
+      --gold: #d6a84d;
+      --white: #ffffff;
+      --shadow: 0 22px 60px rgba(30, 37, 33, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slowPan {
+      0%, 100% { transform: scale(1.02) translateX(0); }
+      50% { transform: scale(1.08) translateX(-2.5%); }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .superheader {
+      background: var(--moss-deep);
+      color: rgba(255, 255, 255, .9);
+      font-size: 13px;
+      letter-spacing: .02em;
+      padding: 10px clamp(18px, 4vw, 58px);
+      display: grid;
+      grid-template-columns: minmax(190px, .65fr) minmax(320px, 1.35fr) minmax(170px, .55fr);
+      align-items: center;
+      gap: 18px;
+    }
+
+    .superheader a {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .superheader > * {
+      min-width: 0;
+    }
+
+    .superheader-title {
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      overflow-wrap: anywhere;
+    }
+
+    .superheader-title span + span::before {
+      content: " | ";
+    }
+
+    .superheader-social {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .superheader-social a {
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 999px;
+      font-size: 11px;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .superheader-social a:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateY(-1px);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 4vw, 60px);
+      background: rgba(251, 250, 246, .92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(222, 216, 203, .75);
+      max-width: 100vw;
+    }
+
+    .logo {
+      width: 168px;
+      height: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: #3d4743;
+    }
+
+    .nav-links a {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(78, 102, 93, .08);
+      border-color: rgba(78, 102, 93, .18);
+      transform: translateY(-1px);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 13px 20px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .02em;
+      transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button::after {
+      content: " ->";
+      margin-left: 8px;
+    }
+
+    .button.primary {
+      color: var(--white);
+      background: var(--clay);
+    }
+
+    .button.dark {
+      color: var(--white);
+      background: var(--moss-deep);
+    }
+
+    .button.light {
+      color: var(--moss-deep);
+      border-color: rgba(38, 61, 54, .22);
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .button.gold {
+      color: #2b2519;
+      background: var(--gold);
+    }
+
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .hero {
+      min-height: 760px;
+      width: 100%;
+      max-width: 100vw;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      padding: clamp(54px, 8vw, 104px) clamp(24px, 5vw, 76px) 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--moss);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(46px, 6.2vw, 86px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero-lede {
+      max-width: 670px;
+      color: #3f4c47;
+      font-size: clamp(18px, 1.55vw, 22px);
+      margin-bottom: 30px;
+    }
+
+    .hero-kicker {
+      margin: 0 0 12px;
+      color: var(--clay);
+      font-size: clamp(24px, 3.2vw, 43px);
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .buyer-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 760px;
+    }
+
+    .buyer-strip span {
+      border: 1px solid rgba(78, 102, 93, .18);
+      background: rgba(255,255,255,.62);
+      padding: 12px 14px;
+      border-radius: 4px;
+      color: #34413c;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      max-width: 760px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(78, 102, 93, .18);
+      background: rgba(78, 102, 93, .18);
+    }
+
+    .hero-proof span {
+      padding: 14px;
+      background: rgba(255,255,255,.68);
+      color: var(--moss-deep);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .hero-media {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      min-height: 760px;
+      overflow: hidden;
+      background: #d7d2c8;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: slowPan 18s ease-in-out infinite;
+    }
+
+    .hero-card {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      padding: 22px;
+      background: rgba(251, 250, 246, .9);
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-card strong {
+      display: block;
+      margin-bottom: 7px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: #46524d;
+      font-size: 15px;
+    }
+
+    .section {
+      padding: clamp(62px, 8vw, 112px) clamp(20px, 5vw, 70px);
+      max-width: 100vw;
+      overflow: hidden;
+    }
+
+    .section.alt {
+      background: var(--soft);
+    }
+
+    .section.dark {
+      background: var(--moss-deep);
+      color: var(--white);
+    }
+
+    .section-inner {
+      width: min(1180px, 100%);
+      min-width: 0;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(280px, .55fr);
+      gap: 44px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .section-heading > *,
+    .split > *,
+    .testimonial-intro > *,
+    .enquiry > * {
+      min-width: 0;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4vw, 58px);
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .dark .section-heading p,
+    .dark .muted {
+      color: rgba(255,255,255,.72);
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .proof-row div {
+      min-height: 118px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+      animation: fadeUp .7s ease both;
+    }
+
+    .proof-row strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 500;
+      color: var(--clay);
+    }
+
+    .proof-row span {
+      color: #515d59;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pathway-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .path-card {
+      min-height: 260px;
+      padding: 28px;
+      border: 1px solid rgba(222, 216, 203, .92);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 34px rgba(30, 37, 33, .06);
+      animation: fadeUp .75s ease both;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .path-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(182, 109, 79, .45);
+      box-shadow: 0 22px 58px rgba(30, 37, 33, .12);
+    }
+
+    .path-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.08;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .path-card p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .path-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: #394641;
+      font-size: 15px;
+    }
+
+    .path-card li {
+      padding: 11px 0;
+      border-top: 1px solid rgba(222, 216, 203, .8);
+    }
+
+    .method {
+      display: grid;
+      grid-template-columns: minmax(340px, .85fr) minmax(0, 1.15fr);
+      gap: clamp(36px, 6vw, 76px);
+      align-items: center;
+    }
+
+    .method-panel {
+      padding: 34px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .method-panel h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 4vw, 58px);
+      line-height: 1.02;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .method-panel p {
+      color: rgba(255,255,255,.78);
+      font-size: 18px;
+      margin-bottom: 26px;
+    }
+
+    .method-steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .method-step {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .method-step b {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #2b2519;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .method-step h3 {
+      margin-bottom: 6px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .method-step p {
+      margin: 0;
+      color: rgba(255,255,255,.72);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr);
+      gap: clamp(34px, 6vw, 80px);
+      align-items: center;
+    }
+
+    .showreel-section {
+      background: #111816;
+      color: var(--white);
+    }
+
+    .showreel-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, .48fr) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .showreel-copy h2 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 70px);
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .showreel-copy p {
+      color: rgba(255,255,255,.74);
+      font-size: 18px;
+    }
+
+    .showreel-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .showreel-stats span {
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.84);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .showreel-video {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 28px 80px rgba(0,0,0,.32);
+      animation: fadeUp .75s ease both;
+    }
+
+    .showreel-video::before {
+      content: "Showreel";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 1;
+      padding: 8px 12px;
+      background: rgba(17,24,22,.78);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .showreel-video video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .brand-ticker {
+      overflow: hidden;
+      padding: 42px 0 34px;
+      border-block: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .brand-heading {
+      margin: 0 auto 22px;
+      width: min(1180px, calc(100% - 40px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--moss-deep);
+    }
+
+    .brand-heading h2 {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand-heading p {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .brand-track {
+      width: max-content;
+      display: flex;
+      gap: 18px;
+      animation: marquee 42s linear infinite;
+    }
+
+    .brand-track:hover {
+      animation-play-state: paused;
+    }
+
+    .brand-logo {
+      min-width: 210px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      padding: 14px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--moss-deep);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(30, 37, 33, .05);
+    }
+
+    .brand-logo.small {
+      font-size: 20px;
+    }
+
+    .brand-logo.accent {
+      color: var(--clay);
+    }
+
+    .brand-logo.blue {
+      color: #2865c7;
+    }
+
+    .brand-logo.green {
+      color: #4f9b45;
+    }
+
+    .brand-logo.magenta {
+      color: #d21d75;
+    }
+
+    .image-stack {
+      position: relative;
+      min-height: 560px;
+    }
+
+    .image-stack img,
+    .image-stack video {
+      position: absolute;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .image-stack .one {
+      width: 78%;
+      height: 430px;
+      right: 0;
+      top: 0;
+      background: #111816;
+    }
+
+    .image-stack .two {
+      width: 54%;
+      height: 300px;
+      left: 0;
+      bottom: 0;
+      border: 10px solid var(--paper);
+    }
+
+    .audience-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .audience-item {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .audience-item span {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--moss-deep);
+      font-weight: 900;
+    }
+
+    .audience-item h3 {
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .audience-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .topic {
+      min-height: 160px;
+      padding: 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .topic:hover {
+      transform: translateY(-6px);
+      border-color: rgba(182, 109, 79, .42);
+      box-shadow: 0 16px 42px rgba(30,37,33,.08);
+    }
+
+    .topic span {
+      color: var(--clay);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .topic h3 {
+      margin: 18px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 25px;
+      line-height: 1.12;
+    }
+
+    .columns-section {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(68px, 9vw, 120px) 0;
+      background: #111816 url("mockup-assets/monthly-col-back.webp") center/cover;
+      color: var(--white);
+    }
+
+    .columns-strip {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      padding: 22px 0;
+      animation: marquee 36s linear infinite;
+    }
+
+    .columns-strip:hover {
+      animation-play-state: paused;
+    }
+
+    .column-cover {
+      width: 220px;
+      min-height: 300px;
+      padding: 10px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 20px 50px rgba(0,0,0,.22);
+      transform: rotate(-2deg);
+    }
+
+    .column-cover:nth-child(even) {
+      transform: rotate(2deg) translateY(24px);
+    }
+
+    .column-cover img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .columns-real-copy {
+      width: min(820px, calc(100% - 40px));
+      margin: 0 auto 34px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .columns-real-copy h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: .95;
+      font-weight: 500;
+    }
+
+    .columns-real-copy p {
+      margin: 20px auto 0;
+      max-width: 660px;
+      color: rgba(255,255,255,.78);
+      font-size: 18px;
+    }
+
+    .testimonial-intro {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(260px, .48fr);
+      gap: 42px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .testimonial-intro h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 4vw, 60px);
+      line-height: 1.04;
+      font-weight: 500;
+    }
+
+    .testimonial-intro p {
+      margin: 0;
+      color: rgba(255,255,255,.72);
+      font-size: 17px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,.12);
+      border-color: rgba(255,255,255,.3);
+    }
+
+    .testimonial-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .testimonial-person img {
+      width: 74px;
+      height: 74px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,.85);
+      box-shadow: 0 12px 28px rgba(0,0,0,.24);
+    }
+
+    .avatar-fallback {
+      width: 74px;
+      height: 74px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #2b2519;
+      border: 4px solid rgba(255,255,255,.85);
+      box-shadow: 0 12px 28px rgba(0,0,0,.24);
+      font-weight: 900;
+    }
+
+    .testimonial-person h3 {
+      margin: 0 0 3px;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+
+    .testimonial-person span {
+      color: rgba(255,255,255,.68);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .testimonial-card blockquote {
+      margin: 0;
+      color: rgba(255,255,255,.9);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.22;
+      font-style: italic;
+    }
+
+    .testimonial-card.featured {
+      grid-column: span 2;
+      background: rgba(255,255,255,.12);
+    }
+
+    .testimonial-card.featured blockquote {
+      font-size: clamp(27px, 3vw, 40px);
+      line-height: 1.12;
+    }
+
+    .enquiry {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(360px, .6fr);
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .enquiry-copy {
+      padding: clamp(34px, 5vw, 56px);
+      background: var(--moss-deep);
+      color: var(--white);
+    }
+
+    .enquiry-copy h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 4.5vw, 62px);
+      line-height: 1.02;
+      font-weight: 500;
+    }
+
+    .enquiry-copy p {
+      color: rgba(255,255,255,.76);
+      font-size: 18px;
+    }
+
+    .form-panel {
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #4d5753;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 13px 12px;
+      min-height: 46px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .footer {
+      padding: 34px clamp(20px, 5vw, 70px);
+      background: #111816;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .superheader {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .superheader-social {
+        justify-content: center;
+      }
+
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .section-heading,
+      .method,
+      .showreel-grid,
+      .split,
+      .testimonial-intro,
+      .enquiry {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        overflow: hidden;
+      }
+
+      .hero-media {
+        width: 100%;
+        min-height: 520px;
+        order: -1;
+      }
+
+      .buyer-strip,
+      .hero-proof,
+      .pathway-grid,
+      .topic-grid,
+      .proof-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .showreel-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand-heading p {
+        text-align: left;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+    }
+
+    @media (max-width: 640px) {
+      .superheader {
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+
+      .superheader-title {
+        width: min(330px, 100%);
+        margin: 0 auto;
+        font-size: 10px;
+        line-height: 1.4;
+        letter-spacing: .05em;
+      }
+
+      .superheader-title span {
+        display: block;
+      }
+
+      .superheader-title span + span::before {
+        content: "";
+      }
+
+      .nav {
+        padding: 14px 18px;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 138px;
+      }
+
+      .nav > .button {
+        display: none;
+      }
+
+      .hero-copy {
+        max-width: 350px;
+        margin: 0 auto 0 0;
+        padding: 42px 20px;
+      }
+
+      .hero-media {
+        max-width: 350px;
+        margin: 0 auto 0 0;
+        min-height: 410px;
+      }
+
+      .hero-card {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 36px;
+        line-height: 1.02;
+      }
+
+      .hero-kicker {
+        font-size: 28px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .section-inner {
+        max-width: 350px;
+        margin-left: 0;
+      }
+
+      .section-heading h2 {
+        font-size: 32px;
+      }
+
+      .showreel-video::before {
+        top: 12px;
+        left: 12px;
+      }
+
+      .showreel-video video {
+        aspect-ratio: 16 / 9;
+      }
+
+      .brand-ticker {
+        padding: 34px 0 28px;
+      }
+
+      .brand-logo {
+        min-width: 170px;
+        height: 70px;
+        font-size: 19px;
+        padding: 12px 16px;
+      }
+
+      .columns-section {
+        padding: 54px 0;
+      }
+
+      .columns-real-copy {
+        text-align: left;
+      }
+
+      .column-cover {
+        width: 170px;
+        min-height: 235px;
+      }
+
+      .buyer-strip,
+      .hero-proof,
+      .pathway-grid,
+      .topic-grid,
+      .proof-row,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-card,
+      .testimonial-card.featured {
+        grid-column: auto;
+      }
+
+      .testimonial-card {
+        min-height: auto;
+      }
+
+      .testimonial-card blockquote,
+      .testimonial-card.featured blockquote {
+        font-size: 23px;
+      }
+
+      .proof-row div {
+        min-height: 118px;
+      }
+
+      .image-stack {
+        min-height: auto;
+      }
+
+      .image-stack img {
+        position: static;
+      }
+
+      .image-stack video {
+        position: static;
+        display: block;
+      }
+
+      .image-stack .one,
+      .image-stack .two {
+        width: 100%;
+        height: auto;
+        border: 0;
+      }
+
+      .image-stack .two {
+        margin-top: 14px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="superheader" aria-label="Contact and speaker credentials">
+    <a href="mailto:hello@alisoncanavan.com">hello@alisoncanavan.com</a>
+    <div class="superheader-title"><span>Alison Canavan</span><span>The Energy Bank Method™</span><span>Keynote Speaker</span></div>
+    <div class="superheader-social" aria-label="Social links">
+      <a href="https://www.instagram.com/alisoncanavanwellness/" aria-label="Instagram">IG</a>
+      <a href="https://www.linkedin.com/in/alison-canavan-cmt-p-112880b/" aria-label="LinkedIn">IN</a>
+      <a href="https://www.youtube.com/channel/UCEFyWtl2OVeUJvNp3LqsPbg" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href="#top"><img class="logo" src="mockup-assets/alison-logo.png" alt="Alison Canavan" /></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#speaking">Speaking</a>
+      <a href="#method">Energy Bank Method</a>
+      <a href="#topics">Topics</a>
+      <a href="#enquiry">Enquiry</a>
+    </nav>
+    <a class="button primary" href="#enquiry">Book Alison</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Corporate wellbeing keynote speaker</p>
+        <p class="hero-kicker">The Energy Bank Method™</p>
+        <h1>Turn depleted teams into energised, resilient performers.</h1>
+        <p class="hero-lede">Alison Canavan helps organisations understand where energy is being lost and how to rebuild it through practical tools for burnout prevention, emotional wellbeing and sustainable leadership.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#enquiry">Plan a speaking enquiry</a>
+          <a class="button light" href="#showreel">Watch Alison in action</a>
+        </div>
+        <div class="hero-proof" aria-label="Core outcomes">
+          <span>Energy</span>
+          <span>Resilience</span>
+          <span>Performance</span>
+        </div>
+        <div class="buyer-strip" aria-label="Ideal audiences">
+          <span>Conferences</span>
+          <span>HR teams</span>
+          <span>Leadership offsites</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="mockup-assets/EO-Space-scaled-1.webp" alt="Alison Canavan speaking at a corporate event" />
+        <div class="hero-card">
+          <strong>Energy is the currency of sustainable performance.</strong>
+          <p>A practical keynote for leaders, teams and organisations under pressure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Have you noticed that energy keeps running low?</h2>
+          <p>Workloads rise, change keeps coming and the old advice to “push through” is costing teams clarity, wellbeing and trust.</p>
+        </div>
+        <div class="proof-row">
+          <div><strong>01</strong><span>Recognise energy leaks</span></div>
+          <div><strong>02</strong><span>Reset the nervous system</span></div>
+          <div><strong>03</strong><span>Rebuild emotional capacity</span></div>
+          <div><strong>04</strong><span>Lead with steadier presence</span></div>
+          <div><strong>05</strong><span>Protect sustainable performance</span></div>
+        </div>
+        <div class="section-actions">
+          <a class="button primary" href="#showreel">Watch Alison’s video</a>
+          <a class="button light" href="#speaking">Explore speaking formats</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="speaking" class="section alt">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Choose the experience your audience needs next.</h2>
+          <p>From a high-impact keynote to deeper implementation, Alison gives people language, tools and momentum they can use immediately.</p>
+        </div>
+        <div class="pathway-grid">
+          <article class="path-card">
+            <div>
+              <h3>Conference keynotes</h3>
+              <p>Memorable, high-energy sessions for audiences navigating pressure, uncertainty and burnout.</p>
+            </div>
+            <ul>
+              <li>Burnout prevention and resilience</li>
+              <li>Energy management for performance</li>
+              <li>Mindful leadership and emotional wellbeing</li>
+            </ul>
+            <a class="button light" href="#enquiry">Enquire about a keynote</a>
+          </article>
+
+          <article class="path-card">
+            <div>
+              <h3>Team workshops</h3>
+              <p>Interactive sessions that turn wellbeing from a nice idea into everyday practice.</p>
+            </div>
+            <ul>
+              <li>Team energy resets</li>
+              <li>Stress recovery practices</li>
+              <li>Mindfulness tools people will actually use</li>
+            </ul>
+            <a class="button light" href="#enquiry">Plan a workshop</a>
+          </article>
+
+          <article class="path-card">
+            <div>
+              <h3>Leadership programmes</h3>
+              <p>Deeper work for leaders who need to model resilience, focus and emotional steadiness.</p>
+            </div>
+            <ul>
+              <li>Leadership wellbeing strategy</li>
+              <li>Retreat facilitation</li>
+              <li>Follow-on coaching and consulting</li>
+            </ul>
+            <a class="button light" href="#enquiry">Discuss a programme</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section dark">
+      <div class="section-inner method">
+        <div class="method-panel">
+          <p class="eyebrow">Signature framework</p>
+          <h2>The Energy Bank Method™</h2>
+          <p>A practical framework that helps people audit what drains them, restore capacity and make better energy investments at work and in life.</p>
+          <a class="button gold" href="#enquiry">Ask about this keynote</a>
+        </div>
+        <div class="method-steps">
+          <div class="method-step">
+            <b>1</b>
+            <div>
+              <h3>Audit the leaks</h3>
+              <p>Identify the habits, expectations and emotional patterns quietly draining focus.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <b>2</b>
+            <div>
+              <h3>Rebuild capacity</h3>
+              <p>Use mindfulness, breath, movement and self-leadership tools in real workdays.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <b>3</b>
+            <div>
+              <h3>Protect performance</h3>
+              <p>Create shared language for recovery, boundaries and sustainable performance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showreel" class="section showreel-section">
+      <div class="section-inner showreel-grid">
+        <div class="showreel-copy">
+          <p class="eyebrow">Watch Alison’s video</p>
+          <h2>Watch Alison in action.</h2>
+          <p>A quick feel for her presence, energy and fit for corporate audiences.</p>
+          <div class="showreel-stats" aria-label="Showreel proof points">
+            <span>Keynotes</span>
+            <span>Corporate wellbeing</span>
+            <span>Leadership rooms</span>
+          </div>
+          <div class="section-actions">
+            <a class="button gold" href="#enquiry">Book Alison to speak</a>
+            <a class="button light" href="#testimonials">Read testimonials</a>
+          </div>
+        </div>
+        <div class="showreel-video">
+          <video controls muted playsinline poster="mockup-assets/video-alison.jpg" aria-label="Alison Canavan speaking showreel">
+            <source src="mockup-assets/showreel-without-logo.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner split">
+        <div>
+          <p class="eyebrow">Audience outcomes</p>
+          <h2>Built for rooms where wellbeing has to become action.</h2>
+          <p class="hero-lede">Alison brings warmth, lived experience and practical tools to audiences who need more than inspiration. They need a way forward.</p>
+          <div class="audience-list">
+            <div class="audience-item">
+              <span>H</span>
+              <div><h3>For HR leaders</h3><p>Support wellbeing and mental health with tools people can actually remember and use.</p></div>
+            </div>
+            <div class="audience-item">
+              <span>E</span>
+              <div><h3>For event planners</h3><p>Bring in a speaker who can lift the room and still land practical takeaways.</p></div>
+            </div>
+            <div class="audience-item">
+              <span>L</span>
+              <div><h3>For leadership teams</h3><p>Build self-awareness, compassion and energy-led decision making.</p></div>
+            </div>
+          </div>
+          <div class="section-actions">
+            <a class="button primary" href="#enquiry">Work with Alison</a>
+            <a class="button light" href="#method">Explore the method</a>
+          </div>
+        </div>
+        <div class="image-stack">
+          <img class="one" src="mockup-assets/alison-landing-banner.jpg" alt="Alison Canavan brand image from her website" />
+          <img class="two" src="mockup-assets/meet-alison.jpg" alt="Alison Canavan portrait from her website" />
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-ticker" aria-label="Trusted by client brands and organisations">
+      <div class="brand-heading">
+        <h2>Trusted by 100+ brands &amp; organisations</h2>
+        <p>Corporate clients, leadership groups, health organisations and global brands.</p>
+      </div>
+      <div class="brand-track">
+        <div class="brand-logo accent">YouTube</div>
+        <div class="brand-logo blue">PayPal</div>
+        <div class="brand-logo blue">Google</div>
+        <div class="brand-logo small">Allianz</div>
+        <div class="brand-logo small">MedStar Health</div>
+        <div class="brand-logo small">Plancorp</div>
+        <div class="brand-logo">Deloitte</div>
+        <div class="brand-logo small">City National Bank</div>
+        <div class="brand-logo blue">Coinbase</div>
+        <div class="brand-logo small">Aegis Living</div>
+        <div class="brand-logo small">Deutsche Telekom</div>
+        <div class="brand-logo">ALLBRIGHT.</div>
+        <div class="brand-logo green">Barnardos</div>
+        <div class="brand-logo small">Bank of Ireland</div>
+        <div class="brand-logo green">Vitality</div>
+        <div class="brand-logo small">Vista Equity Partners</div>
+        <div class="brand-logo blue">MOXIFIT</div>
+        <div class="brand-logo small">Bristol Myers Squibb</div>
+        <div class="brand-logo small">Amare Global</div>
+        <div class="brand-logo">YPO</div>
+        <div class="brand-logo small">Entrepreneurs’ Organization</div>
+        <div class="brand-logo small">HOSA</div>
+        <div class="brand-logo magenta">T-Mobile</div>
+        <div class="brand-logo accent" aria-hidden="true">YouTube</div>
+        <div class="brand-logo blue" aria-hidden="true">PayPal</div>
+        <div class="brand-logo blue" aria-hidden="true">Google</div>
+        <div class="brand-logo small" aria-hidden="true">Allianz</div>
+        <div class="brand-logo small" aria-hidden="true">MedStar Health</div>
+        <div class="brand-logo small" aria-hidden="true">Plancorp</div>
+        <div class="brand-logo" aria-hidden="true">Deloitte</div>
+        <div class="brand-logo small" aria-hidden="true">City National Bank</div>
+        <div class="brand-logo blue" aria-hidden="true">Coinbase</div>
+        <div class="brand-logo small" aria-hidden="true">Aegis Living</div>
+        <div class="brand-logo small" aria-hidden="true">Deutsche Telekom</div>
+        <div class="brand-logo" aria-hidden="true">ALLBRIGHT.</div>
+        <div class="brand-logo green" aria-hidden="true">Barnardos</div>
+        <div class="brand-logo small" aria-hidden="true">Bank of Ireland</div>
+        <div class="brand-logo green" aria-hidden="true">Vitality</div>
+        <div class="brand-logo small" aria-hidden="true">Vista Equity Partners</div>
+        <div class="brand-logo blue" aria-hidden="true">MOXIFIT</div>
+        <div class="brand-logo small" aria-hidden="true">Bristol Myers Squibb</div>
+        <div class="brand-logo small" aria-hidden="true">Amare Global</div>
+        <div class="brand-logo" aria-hidden="true">YPO</div>
+        <div class="brand-logo small" aria-hidden="true">Entrepreneurs’ Organization</div>
+        <div class="brand-logo small" aria-hidden="true">HOSA</div>
+        <div class="brand-logo magenta" aria-hidden="true">T-Mobile</div>
+      </div>
+    </section>
+
+
+    <section class="columns-section" aria-label="Aly writes monthly columns">
+      <div class="columns-real-copy">
+        <h2>Aly <span>Writes Monthly</span> Columns</h2>
+        <p>Regular media work reinforces Alison’s authority on mindfulness, emotional wellbeing and personal transformation.</p>
+        <div class="section-actions">
+          <a class="button gold" href="#topics">View speaking themes</a>
+          <a class="button light" href="#enquiry">Book Alison for media or speaking</a>
+        </div>
+      </div>
+      <div class="columns-strip">
+        <div class="column-cover"><img src="mockup-assets/banner-ani-1.webp" alt="Aly monthly column cover" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-4.webp" alt="Aly monthly column magazine feature" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-8.webp" alt="Aly monthly column press feature" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-12.webp" alt="Aly monthly column cover" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-15.webp" alt="Aly monthly column feature" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-18.webp" alt="Aly monthly column spread" /></div>
+        <div class="column-cover"><img src="mockup-assets/womans-way-cover.webp" alt="Woman's Way cover featuring Alison" /></div>
+        <div class="column-cover"><img src="mockup-assets/vip-celebrity.webp" alt="VIP celebrity press feature" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-1.webp" alt="Aly monthly column cover" /></div>
+        <div class="column-cover"><img src="mockup-assets/banner-ani-4.webp" alt="Aly monthly column magazine feature" /></div>
+      </div>
+    </section>
+
+    <section id="topics" class="section alt">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Speaking themes that meet the moment.</h2>
+          <p>Focused topics for organisations navigating pressure, change and depleted teams.</p>
+        </div>
+        <div class="topic-grid">
+          <article class="topic"><span>Keynote</span><h3>Burnout prevention</h3></article>
+          <article class="topic"><span>Leadership</span><h3>Energy-led leadership</h3></article>
+          <article class="topic"><span>Wellbeing</span><h3>Corporate mental health</h3></article>
+          <article class="topic"><span>Performance</span><h3>Cognitive energy for clear thinking and focus</h3></article>
+          <article class="topic"><span>Workshop</span><h3>Tools teams actually use</h3></article>
+          <article class="topic"><span>Retreat</span><h3>Leading through transition</h3></article>
+          <article class="topic"><span>Culture</span><h3>Emotional intelligence</h3></article>
+          <article class="topic"><span>Method</span><h3>The Energy Bank Method™ for organisations</h3></article>
+        </div>
+        <div class="section-actions">
+          <a class="button primary" href="#enquiry">Bring Alison to your organisation</a>
+          <a class="button light" href="#method">Connect topics to The Energy Bank Method™</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section dark">
+      <div class="section-inner">
+        <div class="testimonial-intro">
+          <div>
+            <p class="eyebrow">Audience response</p>
+            <h2>Real feedback from people who booked and worked with Alison.</h2>
+          </div>
+          <p>Short, high-signal proof for event planners, HR leaders and corporate wellbeing teams.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card featured">
+            <div class="testimonial-person">
+              <img src="mockup-assets/testimonial-melanie-meyer.png" alt="Melanie Meyer" />
+              <div>
+                <h3>Melanie Meyer</h3>
+                <span>Executive Director, YPO St. Louis</span>
+              </div>
+            </div>
+            <blockquote>“Her rating was a perfect 10. I think Aly is one of the best resources we’ve ever had.”</blockquote>
+          </article>
+          <article class="testimonial-card featured">
+            <div class="testimonial-person">
+              <img src="mockup-assets/testimonial-dealer-inspire.png" alt="Dealer Inspire representative" />
+              <div>
+                <h3>Dealer Inspire</h3>
+                <span>CEO &amp; Co-Founder</span>
+              </div>
+            </div>
+            <blockquote>“An uplifting, insightful speaker. She had our audience engaged, present, and even had people up and dancing.”</blockquote>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-person">
+              <img src="mockup-assets/testimonial-fergus-finlay.png" alt="Fergus Finlay" />
+              <div>
+                <h3>Fergus Finlay</h3>
+                <span>CEO, Barnardos</span>
+              </div>
+            </div>
+            <blockquote>“Her energy, insight and emotional intelligence make her a joy to work with.”</blockquote>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-person">
+              <img src="mockup-assets/testimonial-adam-clayton.png" alt="Adam Clayton" />
+              <div>
+                <h3>Adam Clayton</h3>
+                <span>U2</span>
+              </div>
+            </div>
+            <blockquote>“Ali was a rock of good sense and committed to sharing her story.”</blockquote>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-person">
+              <span class="avatar-fallback">S</span>
+              <div>
+                <h3>Stacy Marshall</h3>
+                <span>Plancorp</span>
+              </div>
+            </div>
+            <blockquote>“She completely engaged the audience through media, team exercises and animated narrative.”</blockquote>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-person">
+              <span class="avatar-fallback">EO</span>
+              <div>
+                <h3>EO St. Louis</h3>
+                <span>Entrepreneurs’ Organization</span>
+              </div>
+            </div>
+            <blockquote>“Many said this was one of the best events they have ever been to.”</blockquote>
+          </article>
+        </div>
+        <div class="section-actions">
+          <a class="button gold" href="#enquiry">Bring Alison to your organisation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="enquiry" class="section">
+      <div class="section-inner enquiry">
+        <div class="enquiry-copy">
+          <p class="eyebrow">Speaking enquiry</p>
+          <h2>Check Alison’s availability for your event.</h2>
+          <p>For conferences, leadership offsites, wellbeing days and corporate workshops. Send the basics and we’ll respond with availability, recommended format and next steps.</p>
+        </div>
+        <form class="form-panel">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="company">Company / organisation</label>
+            <input id="company" type="text" placeholder="Company name" />
+          </div>
+          <div class="field">
+            <label for="event-type">What are you planning?</label>
+            <select id="event-type">
+              <option>Keynote for conference or event</option>
+              <option>Corporate wellbeing workshop</option>
+              <option>Leadership retreat or programme</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="topic">Topic focus</label>
+            <select id="topic">
+              <option>Burnout prevention and resilience</option>
+              <option>The Energy Bank Method™</option>
+              <option>Mindful leadership</option>
+              <option>Corporate mental health</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Event details</label>
+            <textarea id="message" placeholder="Audience, date, location, goals"></textarea>
+          </div>
+          <button class="button primary" type="button">Request availability</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Alison Canavan | Corporate Wellbeing &amp; Keynote Speaker</span>
+      <span>The Energy Bank Method™ | Burnout Prevention | Mindful Leadership</span>
+    </div>
+  </footer>
+</body>
+</html>
